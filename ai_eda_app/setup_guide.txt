@@ -1,0 +1,77 @@
+# 📊 AI EDA App - Setup & Run Guide
+
+Follow these steps to run the project on any machine.
+
+## 1. Prerequisites
+Ensure you have the following installed:
+- Python 3.11 or higher
+- Git (optional, for cloning)
+
+## 2. Project Setup
+
+### Option A: Manual Setup (Windows/Linux/Mac)
+1.  **Clone or Copy Project**: Move the project folder to the target machine.
+2.  **Open Terminal/CMD**: Navigate to the project root directory (`ai_eda_app`).
+    ```bash
+    cd ai_eda_app
+    ```
+3.  **Create Virtual Environment (Recommended)**:
+    - **Windows**:
+      ```powershell
+      python -m venv venv
+      .\venv\Scripts\activate
+      ```
+    - **Linux/Mac**:
+      ```bash
+      python3 -m venv venv
+      source venv/bin/activate
+      ```
+4.  **Install Dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+## 🆘 Common Error: 'uvicorn' is not recognized
+If you see the error: *"The term 'uvicorn' is not recognized..."*, it means the package is not installed or your terminal can't find it.
+
+### The Quickest Fix:
+Run the command using `python -m`:
+```bash
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### The Proper Fix (Recommended):
+1.  **Install the library**:
+    ```bash
+    pip install uvicorn
+    ```
+2.  **Or install all requirements**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+3.  **Try running again**. If it still fails, use the `python -m uvicorn` method above.
+
+## 3. Configuration (.env)
+Create a file named `.env` in the root directory and add your Google Gemini API Key:
+```text
+GEMINI_API_KEY=your_actual_api_key_here
+```
+Note: If you don't provide a key, the app will use basic analysis fallback.
+
+## 4. Run the Application
+
+Execute the following command in your terminal:
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+## 5. Access the Dashboard
+Open your web browser and go to:
+- URL: http://localhost:8000
+- If running on a local network, use the machine's IP address (e.g., http://192.168.1.5:8000)
+
+
+
+
+run this command in terminal to see the preview
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000

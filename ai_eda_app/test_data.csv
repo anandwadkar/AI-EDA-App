@@ -1,0 +1,27 @@
+name,age,salary,department,city,experience,rating,is_active
+Alice,28,55000,Engineering,New York,3,4.5,True
+Bob,35,72000,Marketing,San Francisco,8,3.8,True
+Charlie,42,95000,Engineering,Seattle,15,4.9,True
+Diana,31,62000,Sales,New York,5,4.2,False
+Eve,26,48000,Marketing,Austin,2,3.5,True
+Frank,38,85000,Engineering,Seattle,12,4.7,True
+Grace,29,53000,Sales,San Francisco,4,4.0,True
+Henry,45,110000,Engineering,New York,20,4.8,True
+Ivy,33,67000,Marketing,Austin,7,3.9,False
+Jack,27,51000,Sales,Seattle,3,4.1,True
+Kate,36,78000,Engineering,San Francisco,10,4.6,True
+Leo,40,92000,Engineering,New York,14,4.4,True
+Mia,24,42000,Marketing,Austin,1,3.2,True
+Noah,50,120000,Engineering,Seattle,25,5.0,True
+Olivia,32,64000,Sales,New York,6,4.3,False
+Paul,37,81000,Engineering,San Francisco,11,4.5,True
+Quinn,28,52000,Marketing,Austin,3,3.7,True
+Rachel,44,98000,Engineering,Seattle,18,4.8,True
+Sam,30,58000,Sales,New York,4,4.0,True
+Tina,34,71000,Marketing,San Francisco,8,3.6,False
+Uma,41,89000,Engineering,Austin,16,4.7,True
+Victor,26,47000,Sales,Seattle,2,,True
+Wendy,39,86000,Engineering,New York,13,,True
+Xavier,29,54000,Marketing,,4,3.8,True
+Yara,46,,Engineering,San Francisco,22,4.9,True
+Zane,33,68000,Sales,Austin,7,4.1,True

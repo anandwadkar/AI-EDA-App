@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Data Explorer — Upload any CSV and get instant charts, statistics, and AI-powered insights.">
+    <title>AI Data Explorer - Dashboard</title>
+
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- SIDEBAR -->
+    <!-- ═══════════════════════════════════ -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <svg class="sidebar-logo-icon" width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            <span class="sidebar-logo-text">AI Data Explorer</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                <span>Dashboard</span>
+            </a>
+
+
+        </nav>
+
+
+    </aside>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- MAIN CONTENT -->
+    <!-- ═══════════════════════════════════ -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1>EDA Dashboard</h1>
+                <p>Analyze your datasets with AI-powered insights</p>
+            </div>
+            <div class="header-right">
+                <button class="header-icon-btn" title="Notifications">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                </button>
+                <div class="header-divider"></div>
+                <button class="btn-primary" onclick="document.getElementById('file-input').click()">New Analysis</button>
+            </div>
+        </header>
+
+        <!-- Scrollable Dashboard -->
+        <div class="dashboard-scroll">
+            <div class="dashboard-inner">
+
+                <!-- ═══════════════════════════════════ -->
+                <!-- UPLOAD SECTION -->
+                <!-- ═══════════════════════════════════ -->
+                <section class="upload-card" id="upload-section">
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-icon-circle">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                        </div>
+                        <h2 class="upload-title">Upload your dataset</h2>
+                        <p class="upload-subtitle">Drag and drop your CSV file here to start the AI analysis</p>
+                        <button class="upload-browse-btn" id="upload-btn">Browse Files</button>
+                        <p class="upload-formats">Supported formats: .csv (Max 50MB)</p>
+                        <input type="file" id="file-input" accept=".csv">
+                    </div>
+
+                    <div class="progress-container" id="progress-container">
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p class="progress-text" id="progress-text">Preparing...</p>
+                    </div>
+
+                    <div id="error-container" style="display:none;"></div>
+                </section>
+
+                <!-- File info banner -->
+                <div class="file-info-banner" id="file-info"></div>
+
+                <!-- ═══════════════════════════════════ -->
+                <!-- STATS CARDS -->
+                <!-- ═══════════════════════════════════ -->
+                <section class="hidden-section" id="stats-section">
+                    <div class="stats-grid" id="stats-grid"></div>
+                </section>
+
+                <!-- ═══════════════════════════════════ -->
+                <!-- AI INSIGHTS SECTION -->
+                <!-- ═══════════════════════════════════ -->
+                <section class="hidden-section" id="ai-quick-section">
+                    <div class="ai-panel" id="ai-quick-panel">
+                        <div class="ai-panel-header">
+                            <h3 class="ai-panel-title">✨ AI Quick Insights</h3>
+                            <span class="ai-badge">GEMINI AI POWERED</span>
+                        </div>
+                        <div class="ai-panel-body" id="ai-panel-body">
+                            <div style="text-align:center;padding:16px;">
+                                <button class="insights-btn" id="insights-btn" onclick="loadInsights()">
+                                    ✨ Generate Dataset Insights
+                                </button>
+                                <p style="color:#64748b;font-size:0.78rem;margin-top:10px;">Our AI will analyze your data for patterns and quality issues.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ═══════════════════════════════════ -->
+                <!-- DATA QUALITY & PREVIEW -->
+                <!-- ═══════════════════════════════════ -->
+                <section class="hidden-section" id="data-quality-preview-section">
+                    <div class="data-stack">
+                        <!-- Data Completeness -->
+                        <div class="quality-card">
+                            <div class="quality-header">
+                                <h3 class="quality-title">Data Completeness Check</h3>
+                                <span class="quality-pct" id="quality-pct">—</span>
+                            </div>
+                            <div class="quality-bar-track">
+                                <div class="quality-bar-fill" id="quality-bar" style="width:0%"></div>
+                            </div>
+                            <p class="quality-note" id="quality-note">Analysis will begin once a dataset is uploaded.</p>
+                        </div>
+
+                        <!-- Dataset Preview Table -->
+                        <div class="preview-card">
+                            <div class="preview-header">
+                                <h3 class="preview-title" id="preview-title">Dataset Preview</h3>
+                                <div class="flex gap-2">
+                                    <button class="preview-link" onclick="switchTab('statistics')">Full Statistics</button>
+                                </div>
+                            </div>
+                            <div class="preview-table-wrap" id="sample-table">
+                                <p style="padding:24px;color:#94a3b8;text-align:center;font-size:0.85rem;">Waiting for dataset upload...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ═══════════════════════════════════ -->
+                <!-- DETAILED DATA TABS (Statistics, Missing, Correlations) -->
+                <!-- ═══════════════════════════════════ -->
+                <section class="hidden-section" id="details-section">
+                    <div class="insights-full-card">
+                        <div class="tabs-container">
+                            <button class="tab-btn active" data-tab="statistics" onclick="switchTab('statistics')">📐 Statistics</button>
+                            <button class="tab-btn" data-tab="missing" onclick="switchTab('missing')">⚠️ Missing Values</button>
+                            <button class="tab-btn" data-tab="correlations" onclick="switchTab('correlations')">📈 Correlations</button>
+                        </div>
+
+                        <!-- Tab: Statistics -->
+                        <div class="tab-panel" data-tab="statistics" id="summary-stats" style="display:block;">
+                            <p style="color:#94a3b8;font-size:0.85rem;">Statistics will appear after upload.</p>
+                        </div>
+
+                        <!-- Tab: Missing Values -->
+                        <div class="tab-panel" data-tab="missing" style="display:none;">
+                            <div class="missing-grid" id="missing-grid"></div>
+                        </div>
+
+                        <!-- Tab: Correlations -->
+                        <div class="tab-panel" data-tab="correlations" id="correlations" style="display:none;">
+                            <p style="color:#94a3b8;font-size:0.85rem;">Correlations will appear after upload.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ═══════════════════════════════════ -->
+                <!-- VISUALIZATIONS -->
+                <!-- ═══════════════════════════════════ -->
+                <section class="hidden-section" id="charts-section">
+                    <div class="viz-header">
+                        <h3 class="viz-title">Visual Insights</h3>
+                        <div class="viz-controls" id="chart-filters"></div>
+                    </div>
+                    <div class="charts-grid" id="charts-container">
+                        <p style="color:#94a3b8;text-align:center;padding:30px;">Charts will appear here after upload.</p>
+                    </div>
+                </section>
+
+                <!-- ═══════════════════════════════════ -->
+                <!-- FULL AI INSIGHTS (Expanded) -->
+                <!-- ═══════════════════════════════════ -->
+                <section class="hidden-section" id="full-insights-section">
+                    <div class="insights-full-card">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                            <h3 class="section-heading" style="margin-bottom:0;">🤖 Detailed AI Analysis</h3>
+                            <span class="ai-badge">GEMINI AI</span>
+                        </div>
+                        <div id="insights-content">
+                            <p style="color:#94a3b8;text-align:center;">AI insights will appear here after generating.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="dashboard-footer">
+                    <p>© 2026 AI Data Explorer. Built with Gemini Insights Engine.</p>
+                    <div style="margin-top:8px;display:flex;justify-content:center;gap:16px;">
+                        <a href="#">Privacy Policy</a>
+                        <span>•</span>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom JS -->
+    <script src="/static/js/charts.js"></script>
+</body>
+</html>
